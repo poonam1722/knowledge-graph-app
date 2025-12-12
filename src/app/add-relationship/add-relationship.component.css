@@ -1,0 +1,141 @@
+/* Layout */
+.container {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 16px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #212529;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+/* Card sections */
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #343a40;
+}
+
+/* Form row */
+.form-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1.2fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.form-row input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-row input:focus {
+  outline: none;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 2px rgba(13,110,253,0.15);
+}
+
+/* CSV section */
+.csv-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Hide default file input */
+#csvInput {
+  display: none;
+}
+
+button,
+.btn-secondary {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s, transform 0.05s, box-shadow 0.1s;
+}
+
+button {
+  background-color: #0d6efd;
+  color: #ffffff;
+}
+
+button:hover:not(:disabled) {
+  background-color: #0b5ed7;
+  box-shadow: 0 2px 6px rgba(13,110,253,0.3);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  background-color: #adb5bd;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-secondary {
+  display: inline-block;
+  background-color: #6c757d;
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: #5c636a;
+}
+
+/* Status text */
+.status {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background-color: #e7f3ff;
+  color: #084298;
+  font-size: 13px;
+}
+
+/* Graph container */
+#cy {
+  height: 500px;
+  border-radius: 10px;
+  border: 1px solid #dee2e6;
+  margin-top: 8px;
+  background: #f8f9fa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .csv-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button,
+  .btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+}

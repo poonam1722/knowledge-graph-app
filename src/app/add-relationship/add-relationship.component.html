@@ -1,0 +1,28 @@
+<div class="container">
+  <h2>Knowledge Graph - Transportation Network</h2>
+
+  <form (ngSubmit)="addRelationship()" class="card">
+    <h3 class="section-title">Add Relationship</h3>
+    <div class="form-row">
+      <input [(ngModel)]="entity1" name="e1" placeholder="Entity 1" required />
+      <input [(ngModel)]="relationship" name="rel" placeholder="Relationship" required />
+      <input [(ngModel)]="entity2" name="e2" placeholder="Entity 2" required />
+      <button type="submit">Add</button>
+    </div>
+  </form>
+
+  <div class="card csv-section">
+    <h3 class="section-title">Bulk Upload (CSV)</h3>
+    <div class="csv-row">
+      <input type="file" (change)="onFileSelected($event)" accept=".csv" id="csvInput" />
+      <label for="csvInput" class="btn-secondary">Choose CSV</label>
+      <button (click)="uploadCSV()" [disabled]="!file">Upload CSV</button>
+    </div>
+    <div class="status" *ngIf="uploadStatus">{{ uploadStatus }}</div>
+  </div>
+
+  <div class="card">
+    <h3 class="section-title">Graph View</h3>
+    <div #cyContainer id="cy"></div>
+  </div>
+</div>
